@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2001
 
-SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-
-VERSION="$(cat "$SCRIPT_DIR/../../VERSION")"
+# Reads the VERSION file and git history of the repository in the current
+# working directory, which may differ from the one containing this script.
+VERSION="$(cat "$(git rev-parse --show-toplevel)/VERSION")"
 GIT_COMMIT_COUNT="$(git rev-list --count "$(git log --follow -1 --pretty=%H VERSION)"..HEAD)"
 GIT_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
 GIT_BRANCH_SANITIZED="$(echo "${GIT_BRANCH}" | sed 's/[^[:alnum:]]/-/g' )"
