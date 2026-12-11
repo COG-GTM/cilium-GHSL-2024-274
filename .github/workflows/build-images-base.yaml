@@ -342,7 +342,7 @@ jobs:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           APP_TOKEN: ${{ steps.get_token.outputs.app_token }}
         run: |
-          if [[ ! "${ref}" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+          if ! git check-ref-format --branch "${ref}" > /dev/null; then
             echo "Refusing to push to unexpected ref name: ${ref}" >&2
             exit 1
           fi
