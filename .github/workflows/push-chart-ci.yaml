@@ -124,7 +124,7 @@ jobs:
         # Use the trusted script from the default branch checkout.
         chart_version="$("${GITHUB_WORKSPACE}/contrib/scripts/print-chart-version.sh")"
         if [[ ! "${chart_version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-          echo "Invalid chart version: ${chart_version}"
+          echo "print-chart-version.sh returned an invalid chart version"
           exit 1
         fi
         echo "chart_version=${chart_version}" | tee -a "$GITHUB_OUTPUT"
