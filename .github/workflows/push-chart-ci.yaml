@@ -129,6 +129,17 @@ jobs:
         fi
         echo "chart_version=${chart_version}" | tee -a "$GITHUB_OUTPUT"
 
+    # Helm follows symlinks when packaging, so a symlink in the untrusted
+    # chart could publish runner files (e.g. registry credentials).
+    - name: Reject symlinks in chart
+      run: |
+        links="$(find untrusted-source/install/kubernetes/cilium -type l)"
+        if [[ -n "${links}" ]]; then
+          echo "Refusing to package a chart containing symlinks:"
+          echo "${links}"
+          exit 1
+        fi
+
     - name: Push charts
       uses: cilium/reusable-workflows/.github/actions/push-helm-chart@6ae27958f2f37545bf48e44106b73df05b1f6d12 # v0.1.0
       with:
