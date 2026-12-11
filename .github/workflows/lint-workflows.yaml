@@ -264,3 +264,22 @@ jobs:
             echo "and submit your changes"
             exit 1
           fi
+
+  untrusted-input-validation:
+    name: Validate Untrusted Input Handling
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b # v5.3.0
+        with:
+          python-version: '3.10'
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test untrusted input checker
+        run: python3 contrib/scripts/check-workflow-untrusted-input_test.py -v
+      - name: Check privileged workflows for untrusted input
+        run: python3 contrib/scripts/check-workflow-untrusted-input.py .github/workflows
