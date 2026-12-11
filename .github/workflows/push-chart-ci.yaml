@@ -85,11 +85,11 @@ jobs:
         fi
         sha="${sha,,}"
         if [[ ! "${sha}" =~ ^[0-9a-f]{40}$ ]]; then
-          echo "Invalid commit SHA: ${sha}"
+          printf 'Invalid commit SHA: %q\n' "${sha}"
           exit 1
         fi
         if ! git check-ref-format --branch "${ref}" > /dev/null; then
-          echo "Invalid ref: ${ref}"
+          printf 'Invalid ref: %q\n' "${ref}"
           exit 1
         fi
         echo "ref=${ref}" >> "$GITHUB_OUTPUT"
@@ -133,10 +133,10 @@ jobs:
     # chart could publish runner files (e.g. registry credentials).
     - name: Reject symlinks in chart
       run: |
-        links="$(find untrusted-source/install/kubernetes/cilium -type l)"
-        if [[ -n "${links}" ]]; then
+        mapfile -d '' links < <(find untrusted-source/install/kubernetes/cilium -type l -print0)
+        if [[ ${#links[@]} -gt 0 ]]; then
           echo "Refusing to package a chart containing symlinks:"
-          echo "${links}"
+          printf '%q\n' "${links[@]}"
           exit 1
         fi
 

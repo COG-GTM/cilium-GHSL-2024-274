@@ -343,11 +343,11 @@ jobs:
           APP_TOKEN: ${{ steps.get_token.outputs.app_token }}
         run: |
           if ! git check-ref-format --branch "${ref}" > /dev/null; then
-            echo "Refusing to push to unexpected ref name: ${ref}" >&2
+            printf 'Refusing to push to unexpected ref name: %q\n' "${ref}" >&2
             exit 1
           fi
           if [[ ! "${repository}" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
-            echo "Refusing to push to unexpected repository name: ${repository}" >&2
+            printf 'Refusing to push to unexpected repository name: %q\n' "${repository}" >&2
             exit 1
           fi
           git diff HEAD^
